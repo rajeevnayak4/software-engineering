@@ -1,14 +1,23 @@
-def greet_user():
-    first_name = input('Enter your first name: ')
-    last_name = input('Enter your last name: ')
+# Python formatting string //Practice in class
+'''name = 'Isabel'
+height = 2.445666
+s = 'Name:  {1: .2f}, height: {0}'.format(name, height)
+print(s)'''
 
-    # print('Hi ' + first_name.capitalize() + ' ' + last_name.capitalize())
+
+# Temperature Converter (F to C and C to F) 
+temp = input('Enter the temperature starting with C and F: ').capitalize()
+if 'C' in temp:
+# extract the number from the string
+    temp = float(temp.replace('C', '')) 
+# formula to calculate c to f is
+    print(f'{(temp * 9/5) + 32: .2f}'+'F')
+elif 'F' in temp:
+# extract the number from the string
+    temp = float(temp.replace('F', ''))
+# formula to calculate f to c is
+    print(f'{(temp - 32) * 5/9: .2f}'+'C')
+else:
+    print('Invalid input. Please enter the temperature with the unit C or F ')
     
-    space_index = first_name.find(' ')
-    first_name = first_name[:space_index]
-    last_name = last_name[space_index + 1:]
-    
-    print('Hi ' + first_name.capitalize() + ' ' + last_name.capitalize())
-
-
-greet_user()
+     
