@@ -1,30 +1,29 @@
-# python_test
+# Python and MySQL
 
-Beginner practice with Python and MySQL.
+My practice with connecting Python to a MySQL database.
 
-## Files
+- `main.py` - creates a customers table and an orders table, then joins them
+- `student/` - student CRUD activity (add, update, delete and show students) with a menu
 
-- `db.py` – connects to MySQL (creates the database if it doesn't exist); `student/` has its own copy
-- `main.py` – `customers` and `orders` tables in `test_db`, joined to show who placed each order
-- `student/student.py` – the `student` table and the add, update, delete and show functions
-- `student/student_menu.py` – a menu to add, update, delete and show students in `student_db`
-- `.env.example` – copy this to `.env` and fill in your MySQL password
-- `requirements.txt` – the Python packages you need
+## How to run
 
-## Setup
+Install the packages:
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env      # then put your MySQL password in .env
+```
+pip3 install mysql-connector-python python-dotenv
 ```
 
-Make sure your MySQL server is running.
+Make a `.env` file in this folder with your MySQL password:
 
-## Run
+```
+MYSQL_PASSWORD=your_password
+```
 
-```bash
-python3 main.py           # customers and orders
-cd student && python3 student_menu.py   # student menu
+Run the programs:
+
+```
+python3 main.py
+
+cd student
+python3 student_menu.py
 ```

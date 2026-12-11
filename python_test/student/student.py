@@ -1,52 +1,54 @@
-def create_student_table(conn):
-    cursor = conn.cursor()
-    cursor.execute("""
-        CREATE TABLE IF NOT EXISTS student (
-            id      INT AUTO_INCREMENT PRIMARY KEY,
-            name    VARCHAR(100) NOT NULL,
-            address VARCHAR(255) NOT NULL,
-            age     INT          NOT NULL
-        )
-    """)
-    cursor.close()
+import os
+import mysql.connector
+from dotenv import load_dotenv
+
+# get the password from the .env file
+load_dotenv()
+
+# connect to MySQL
+mydb = mysql.connector.connect(
+    host="localhost",
+    user="root",
+    password=os.getenv("MYSQL_PASSWORD")
+)
+mycursor = mydb.cursor()
+
+# create the database and the student table
+mycursor.execute("CREATE DATABASE IF NOT EXISTS student_db")
+mycursor.execute("USE student_db")
+mycursor.execute("CREATE TABLE IF NOT EXISTS student (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(255), address VARCHAR(255), age INT)")
 
 
-def add_student(conn, name, address, age):
-    cursor = conn.cursor()
-    cursor.execute(
-        "INSERT INTO student (name, address, age) VALUES (%s, %s, %s)",
-        (name, address, age),
-    )
-    conn.commit()
-    new_id = cursor.lastrowid
-    cursor.close()
-    return new_id
+def add_student(name, address, age):
+    sql = "INSERT INTO student (name, address, age) VALUES (%s, %s, %s)"
+    val = (name, address, age)
+    mycursor.execute(sql, val)
+    mydb.commit()
+    print("Student added. ID:", mycursor.lastrowid)
 
 
-def update_student(conn, student_id, name, address, age):
-    cursor = conn.cursor()
-    cursor.execute(
-        "UPDATE student SET name = %s, address = %s, age = %s WHERE id = %s",
-        (name, address, age, student_id),
-    )
-    conn.commit()
-    found = cursor.rowcount > 0
-    cursor.close()
-    return found
+def update_student(id, name, address, age):
+    sql = "UPDATE student SET name = %s, address = %s, age = %s WHERE id = %s"
+    val = (name, address, age, id)
+    mycursor.execute(sql, val)
+    mydb.commit()
+    print(mycursor.rowcount, "student updated.")
 
 
-def delete_student(conn, student_id):
-    cursor = conn.cursor()
-    cursor.execute("DELETE FROM student WHERE id = %s", (student_id,))
-    conn.commit()
-    found = cursor.rowcount > 0
-    cursor.close()
-    return found
+def delete_student(id):
+    sql = "DELETE FROM student WHERE id = %s"
+    val = (id,)
+    mycursor.execute(sql, val)
+    mydb.commit()
+    print(mycursor.rowcount, "student deleted.")
 
 
-def get_all_students(conn):
-    cursor = conn.cursor()
-    cursor.execute("SELECT id, name, address, age FROM student")
-    students = cursor.fetchall()
-    cursor.close()
-    return students
+def show_students():
+    mycursor.execute("SELECT * FROM student")
+    myresult = mycursor.fetchall()
+    for x in myresult:
+        print(x)
+
+
+def close_connection():
+    mydb.close()

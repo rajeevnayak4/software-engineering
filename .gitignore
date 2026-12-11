@@ -14,3 +14,6 @@ dist/
 
 # macOS system files
 .DS_Store
+
+# Passwords
+.env
