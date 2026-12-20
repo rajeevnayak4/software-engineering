@@ -1,0 +1,7 @@
+[
+    {"prompt": "What is the capital of New Zealand?", "answer": "Wellington"},
+    {"prompt": "Which keyword is used to define a function in Python?", "answer": "def"},
+    {"prompt": "What does len([1, 2, 3]) return?", "answer": "3"},
+    {"prompt": "What is 2 + 2?", "answer": "4"},
+    {"prompt": "What is the largest planet?", "answer": "Jupiter"}
+]
